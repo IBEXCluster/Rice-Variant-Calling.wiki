@@ -2,22 +2,10 @@
 
 ### Principal investigator:
  
-Prof. Rod A. Wing,
-
-Director, Center for Desert Agriculture, 
-
-Professor, Biological and Environmental Science and Engineering,
-
-4700 King Abdullah University of Science and Technology, Thuwal 23955-6900,
-
-Kingdom of Saudi Arabia
+Prof. Rod A. Wing, Director, Center for Desert Agriculture,4700 King Abdullah University of Science and Technology, Thuwal 23955-6900, KSA
 
 ### **Authors:**
-Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa}
-
-Yong Zhou {yong.zhou@kaust.edu.sa}
-
-Luis F. Rivera Serna {luis.riveraserna@kaust.edu.sa}
+Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa}, Yong Zhou {yong.zhou@kaust.edu.sa}, Luis F. Rivera Serna {luis.riveraserna@kaust.edu.sa}
 
 
 ## Demo in Workstation or Laptop using Docker. 
@@ -45,5 +33,40 @@ Luis F. Rivera Serna {luis.riveraserna@kaust.edu.sa}
 
          `sudo docker ps -a`
 
-## Input data preparation: 
-We are providing 2 rice genome samples (`ERS467814` and `ERS467860`). To improve the quality, each samples are resequenced two times and the summary is as follows:
+## Input and Reference data preparation: 
+We are providing 2 rice genome samples (`ERS467814` and `ERS467860`). To improve the quality, each samples are resequenced two times and the summary is as follows (All these `*.fastq.gz` files are in the `input` directory):
+
+       Sample #1
+      ├── ERS467814_ERR614071_1.fastq.gz
+      ├── ERS467814_ERR614071_2.fastq.gz
+      ├── ERS467814_ERR614072_1.fastq.gz
+      ├── ERS467814_ERR614072_2.fastq.gz
+       Sample #2
+      ├── ERS467860_ERR615300_1.fastq.gz
+      ├── ERS467860_ERR615300_2.fastq.gz
+      ├── ERS467860_ERR615301_1.fastq.gz
+      └── ERS467860_ERR615301_2.fastq.gz
+
+We are providing `Nipponbare` rice genome reference along with all the required index files and it's available in `ref` directory. 
+
+      ├── Nipponbare_chr.dict
+      ├── Nipponbare_chr.fasta
+      ├── Nipponbare_chr.fasta.amb
+      ├── Nipponbare_chr.fasta.ann
+      ├── Nipponbare_chr.fasta.bwt
+      ├── Nipponbare_chr.fasta.fai
+      ├── Nipponbare_chr.fasta.pac
+      └── Nipponbare_chr.fasta.sa
+
+## Phase 1: Genome mapping
+
+     Step 1: Prepare your input files. 
+
+        i.e., Copy the list of unique forward sequence files from `input/` directory into `scripts/Phase1/Phase1.txt` file directory. 
+
+             `$ cd input/`
+
+             `$ ls -lrta *_1.fastq.gz | awk '{print }' > ../scripts/Phase1/ Phase1.txt` 
+
+
+ 
