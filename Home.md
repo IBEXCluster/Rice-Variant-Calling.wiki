@@ -17,6 +17,11 @@ Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa}, Yong Zhou {yong.zhou@k
   3. untar the download file: 
 
       `tar -xzvf rice_pipeline_demo.tar.gz`
+     
+  4. Change to `rice_pipeline_demo` directory. This directory will be your working directory for this demo exercise. 
+ 
+       `cd rice_pipeline_demo`
+
   4. Download the docker image: 
 
        `sudo docker pull ibexcluster/biohpc:v1.0` 
