@@ -94,13 +94,13 @@ We are providing `Nipponbare` rice genome reference along with all the required 
 
 ## Phase 1: Genome mapping
 
-**Step 1:** Prepare your input files. i.e., Copy the list of unique forward sequence files from `input/` directory into `scripts/Phase1/Phase1.txt` file directory. 
+_**Step 1:**_ Prepare your input files. i.e., Copy the list of unique forward sequence files from `input/` directory into `scripts/Phase1/Phase1.txt` file directory. 
 
 `cd input/`
 
 `ls -lrta *_1.fastq.gz | awk '{print }' > ../scripts/Phase1/ Phase1.txt` 
 
-**Step 2:** Execute the MPI wrapper program for Phase 1: 
+_**Step 2:**_ Execute the MPI wrapper program for Phase 1: 
 
 * One core will be assigned to 1 sample (by default)  
 * Number of MPI processes (`-np`)should be equal to the number of samples listed in the `Phase1.txt` file 
@@ -109,7 +109,7 @@ We are providing `Nipponbare` rice genome reference along with all the required 
  
 ## Phase 2. Variants discovery 
 
-**Step 1:** Prepare for Phase 2 execution.
+_**Step 1:**_ Prepare for Phase 2 execution.
 
 1. List the Sample names and update into `Phase2.prefix.txt`  
 
@@ -125,6 +125,17 @@ We are providing `Nipponbare` rice genome reference along with all the required 
 
 (This number should be used as an argument for multi-core runs) 
 
-**Step 2:** Execute the MPI wrappers
+_**Step 2:**_ Execute the MPI wrappers
 
 `sudo docker exec -ti biohpc sh -c  "mpirun --allow-run-as-root -np 2 /demo/scripts/Phase2/Phase2.exe"`
+
+## Phase 3. Call set refinement and combining variants 
+
+_**Step 1:**_ Execute the Prerequisite data distribution script with number of Cores available in your workstation. Here I’m using 112 cores in my workstation. 
+
+`sudo docker exec -ti biohpc sh -c  "sh /demo/scripts/Phase3/Phase3.prerequisite.optimized.sh 112"`
+
+
+_**Step 2:**_ Launch the MPI wrapper script for Phase 3. 
+
+`sudo docker exec -ti biohpc sh -c "mpirun --allow-run-as-root --oversubscribe -np 84 /demo/scripts/Phase3/Phase3.exe" `
