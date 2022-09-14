@@ -124,3 +124,7 @@ We are providing `Nipponbare` rice genome reference along with all the required 
 `cat  scripts/Phase2/Phase2.prefix.txt | wc -l` 
 
 (This number should be used as an argument for multi-core runs) 
+
+**Step 2:** Execute the MPI wrappers
+
+`sudo docker exec -ti biohpc sh -c  "mpirun --allow-run-as-root -np 2 /demo/scripts/Phase2/Phase2.exe"`
