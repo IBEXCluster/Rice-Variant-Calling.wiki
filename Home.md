@@ -30,8 +30,21 @@ Luis F. Rivera Serna {luis.riveraserna@kaust.edu.sa}
 
       `tar -xzvf rice_pipeline_demo.tar.gz`
   4. Download the docker image: 
+
        `sudo docker pull ibexcluster/biohpc:v1.0` 
 
+   5. Ensure the docker image is available in your workstation/Laptop:
 
+         `sudo docker images `
 
+   6. Start the docker image and include the mount points (source and destinations): 
 
+            `sudo docker run -d -it --name biohpc --mount type=bind,source="$(pwd)",target=/demo  ibexcluster/biohpc:v1.0`  
+    
+   7. Ensure the docker image is running at your workstation: 
+           
+              `sudo docker ps -a`
+
+   
+
+   
