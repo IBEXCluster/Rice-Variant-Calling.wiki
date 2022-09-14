@@ -60,13 +60,16 @@ We are providing `Nipponbare` rice genome reference along with all the required 
 
 ## Phase 1: Genome mapping
 
-     Step 1: Prepare your input files. 
+**Step 1:** Prepare your input files. i.e., Copy the list of unique forward sequence files from `input/` directory into `scripts/Phase1/Phase1.txt` file directory. 
 
-        i.e., Copy the list of unique forward sequence files from `input/` directory into `scripts/Phase1/Phase1.txt` file directory. 
+`cd input/`
 
-             `$ cd input/`
+`ls -lrta *_1.fastq.gz | awk '{print }' > ../scripts/Phase1/ Phase1.txt` 
 
-             `$ ls -lrta *_1.fastq.gz | awk '{print }' > ../scripts/Phase1/ Phase1.txt` 
+**Step 2:** Execute the MPI wrapper program for Phase 1: 
 
+* One core will be assigned to 1 sample (by default)  
+* Number of MPI processes (`-np`)should be equal to the number of samples listed in the `Phase1.txt` file 
 
+`sudo docker exec -ti biohpc sh -c  "mpirun --allow-run-as-root -np 4 /demo/scripts/Phase1/Phase1.exe"`
  
