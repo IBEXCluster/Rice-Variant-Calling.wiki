@@ -1,4 +1,6 @@
-# Welcome to the Rice-Variant-Calling wiki!
+# Welcome to Rice Variant Calling!
+
+This demo session will be used for hands-on workshop at **ISRFG '22**. 
 
 ### Principal investigator:
  
@@ -10,7 +12,7 @@ Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa}, Yong Zhou {yong.zhou@k
 
 ## Demo in Workstation or Laptop using Docker. 
 **Prerequisite:**
-  1. Docker installation 
+  1. Docker installation on your laptop/workstation.
   2. Download the demo rice genome dataset and pipeline scripts: 
 
        Download [link](https://drive.google.com/file/d/1-f_ImVQ-iVmVZOEy-gRcw6VqXBQINi09/view?usp=sharing)
