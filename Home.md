@@ -32,8 +32,8 @@ Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa}, Yong Zhou {yong.zhou@k
                  ├── ERS467814_ERR614072_2.fastq.gz
                  ├── ERS467860_ERR615300_1.fastq.gz
                  ├── ERS467860_ERR615300_2.fastq.gz
-                 ├── ERS467860_ERR615301_1.fastq.gz
-                 └── ERS467860_ERR615301_2.fastq.gz
+                 ├── ERS467860_ERR615301_1.fastq.gz
+                 └── ERS467860_ERR615301_2.fastq.gz
             ├── output
             ├── ref
                  ├── Nipponbare_chr.dict
