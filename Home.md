@@ -37,7 +37,7 @@ Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa}, Yong Zhou {yong.zhou@k
             ├── output
             ├── ref
                  ├── Nipponbare_chr.dict
-                 ├── Nipponbare_chr.fasta 
+                 ├── Nipponbare_chr.fasta
                  ├── Nipponbare_chr.fasta.amb
                  ├── Nipponbare_chr.fasta.ann
                  ├── Nipponbare_chr.fasta.bwt
