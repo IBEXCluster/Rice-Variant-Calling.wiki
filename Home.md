@@ -24,43 +24,32 @@ Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa}, Yong Zhou {yong.zhou@k
 
   5. Your directory structure for demo exercise will be: 
 
-> ~/Rice_pipeline/rice_pipeline_demo$ tree -L 2
-> .
-> ├── input
-> │   ├── ERS467814_ERR614071_1.fastq.gz
-> │   ├── ERS467814_ERR614071_2.fastq.gz
-> │   ├── ERS467814_ERR614072_1.fastq.gz
-> │   ├── ERS467814_ERR614072_2.fastq.gz
-> │   ├── ERS467860_ERR615300_1.fastq.gz
-> │   ├── ERS467860_ERR615300_2.fastq.gz
-> │   ├── ERS467860_ERR615301_1.fastq.gz
-> │   └── ERS467860_ERR615301_2.fastq.gz
-> ├── output
-> │   ├── BAM
-> │   ├── gVCF
-> │   ├── INDELs
-> │   ├── INDELs_per_Chr
-> │   ├── INDELs_Var_Table
-> │   ├── SNPs
-> │   ├── SNPs_per_Chr
-> │   ├── SNPs_Var_Table
-> │   ├── tmpBAM
-> │   └── VCF
-> ├── ref
-> │   ├── Nipponbare_chr.dict
-> │   ├── Nipponbare_chr.fasta
-> │   ├── Nipponbare_chr.fasta.amb
-> │   ├── Nipponbare_chr.fasta.ann
-> │   ├── Nipponbare_chr.fasta.bwt
-> │   ├── Nipponbare_chr.fasta.fai
-> │   ├── Nipponbare_chr.fasta.pac
-> │   └── Nipponbare_chr.fasta.sa
-> ├── scripts
-> │   ├── Phase1
-> │   ├── Phase2
-> │   ├── Phase3
-> │   └── Phase4
-> └── tmp
+          ~/Rice_pipeline/rice_pipeline_demo$ tree -L 2
+            ├── input
+                 ├── ERS467814_ERR614071_1.fastq.gz
+                 ├── ERS467814_ERR614071_2.fastq.gz
+                 ├── ERS467814_ERR614072_1.fastq.gz
+                 ├── ERS467814_ERR614072_2.fastq.gz
+                 ├── ERS467860_ERR615300_1.fastq.gz
+                 ├── ERS467860_ERR615300_2.fastq.gz
+                 ├── ERS467860_ERR615301_1.fastq.gz
+                 └── ERS467860_ERR615301_2.fastq.gz
+            ├── output
+            ├── ref
+                 ├── Nipponbare_chr.dict
+                 ├── Nipponbare_chr.fasta
+                 ├── Nipponbare_chr.fasta.amb
+                 ├── Nipponbare_chr.fasta.ann
+                 ├── Nipponbare_chr.fasta.bwt
+                 ├── Nipponbare_chr.fasta.fai
+                 ├── Nipponbare_chr.fasta.pac
+                 └── Nipponbare_chr.fasta.sa
+            ├── scripts
+                 ├── Phase1
+                 ├── Phase2
+                 ├── Phase3
+                 └── Phase4
+            └── tmp
 
   6. Download the docker image: 
 
