@@ -23,9 +23,9 @@ Luis F. Rivera Serna {luis.riveraserna@kaust.edu.sa}
 ## Demo in Workstation or Laptop using Docker. 
 **Prerequisite:**
   1. Docker installation 
-  2. Download the demo and scripts from: 
+  2. Download the demo rice genome dataset and pipeline scripts: 
 
-     `https://drive.google.com/file/d/1-f_ImVQ-iVmVZOEy-gRcw6VqXBQINi09/view?usp=sharing`
+       Download [link](https://drive.google.com/file/d/1-f_ImVQ-iVmVZOEy-gRcw6VqXBQINi09/view?usp=sharing)
   3. untar the download file: 
 
       `tar -xzvf rice_pipeline_demo.tar.gz`
@@ -42,7 +42,10 @@ Luis F. Rivera Serna {luis.riveraserna@kaust.edu.sa}
          `sudo docker run -d -it --name biohpc --mount type=bind,source="$(pwd)",target=/demo  ibexcluster/biohpc:v1.0`  
     
    7. Ensure the docker image is running at your workstation: 
+           `sudo docker ps -a`
+   ## Input data preparation: 
+       We are providing 2 rice genome samples (ERS467814 and ERS467860). To improve the quality, each samples are resequenced two times and the summary is as follows:
 
-          `sudo docker ps -a`
-
-   
+***
+ 
+      
