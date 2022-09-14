@@ -42,10 +42,8 @@ Luis F. Rivera Serna {luis.riveraserna@kaust.edu.sa}
          `sudo docker run -d -it --name biohpc --mount type=bind,source="$(pwd)",target=/demo  ibexcluster/biohpc:v1.0`  
     
    7. Ensure the docker image is running at your workstation: 
-           `sudo docker ps -a`
-   ## Input data preparation: 
-       We are providing 2 rice genome samples (ERS467814 and ERS467860). To improve the quality, each samples are resequenced two times and the summary is as follows:
 
-***
- 
-      
+         `sudo docker ps -a`
+
+## Input data preparation: 
+We are providing 2 rice genome samples (`ERS467814` and `ERS467860`). To improve the quality, each samples are resequenced two times and the summary is as follows:
