@@ -22,19 +22,59 @@ Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa}, Yong Zhou {yong.zhou@k
  
        `cd rice_pipeline_demo`
 
-  4. Download the docker image: 
+  5. Your directory structure for demo exercise will be: 
+
+> ~/Rice_pipeline/rice_pipeline_demo$ tree -L 2
+> .
+> ├── input
+> │   ├── ERS467814_ERR614071_1.fastq.gz
+> │   ├── ERS467814_ERR614071_2.fastq.gz
+> │   ├── ERS467814_ERR614072_1.fastq.gz
+> │   ├── ERS467814_ERR614072_2.fastq.gz
+> │   ├── ERS467860_ERR615300_1.fastq.gz
+> │   ├── ERS467860_ERR615300_2.fastq.gz
+> │   ├── ERS467860_ERR615301_1.fastq.gz
+> │   └── ERS467860_ERR615301_2.fastq.gz
+> ├── output
+> │   ├── BAM
+> │   ├── gVCF
+> │   ├── INDELs
+> │   ├── INDELs_per_Chr
+> │   ├── INDELs_Var_Table
+> │   ├── SNPs
+> │   ├── SNPs_per_Chr
+> │   ├── SNPs_Var_Table
+> │   ├── tmpBAM
+> │   └── VCF
+> ├── ref
+> │   ├── Nipponbare_chr.dict
+> │   ├── Nipponbare_chr.fasta
+> │   ├── Nipponbare_chr.fasta.amb
+> │   ├── Nipponbare_chr.fasta.ann
+> │   ├── Nipponbare_chr.fasta.bwt
+> │   ├── Nipponbare_chr.fasta.fai
+> │   ├── Nipponbare_chr.fasta.pac
+> │   └── Nipponbare_chr.fasta.sa
+> ├── scripts
+> │   ├── Phase1
+> │   ├── Phase2
+> │   ├── Phase3
+> │   └── Phase4
+> └── tmp
+
+  6. Download the docker image: 
 
        `sudo docker pull ibexcluster/biohpc:v1.0` 
 
-   5. Ensure the docker image is available in your workstation/Laptop:
+   7. Ensure the docker image is available in your workstation/Laptop:
 
          `sudo docker images `
 
-   6. Start the docker image and include the mount points (source `$PWD` and destinations `/demo`): 
+   8. Start the docker image and include the mount points (source `$PWD` and destinations `/demo`): 
 
          `sudo docker run -d -it --name biohpc --mount type=bind,source="$(pwd)",target=/demo  ibexcluster/biohpc:v1.0`  
     
-   7. Ensure the docker image is running at your workstation: 
+   9. Ensure the docker image is running at your workstation: 
 
          `sudo docker ps -a`
 
