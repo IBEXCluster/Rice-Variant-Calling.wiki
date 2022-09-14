@@ -139,3 +139,12 @@ _**Step 1:**_ Execute the Prerequisite data distribution script with number of C
 _**Step 2:**_ Launch the MPI wrapper script for Phase 3. 
 
 `sudo docker exec -ti biohpc sh -c "mpirun --allow-run-as-root --oversubscribe -np 84 /demo/scripts/Phase3/Phase3.exe" `
+
+## Phase 4. Variants matrixes 
+
+_**Step 1:**_ Run the Prerequisite 
+`sudo docker exec -ti biohpc sh -c  " sh /demo/scripts/Phase4/Phase4.prerequisite.sh" `
+
+_**Step 2:**_ Run the Variant caller program 
+
+`sudo docker exec -ti biohpc sh -c  "mpirun --allow-run-as-root --oversubscribe -np 12 /demo/scripts/Phase4/Phase4.exe" `
