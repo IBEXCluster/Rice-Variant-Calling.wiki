@@ -25,7 +25,7 @@ Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa}, Yong Zhou {yong.zhou@k
 
          `sudo docker images `
 
-   6. Start the docker image and include the mount points (source and destinations): 
+   6. Start the docker image and include the mount points (source `$PWD` and destinations `/demo`): 
 
          `sudo docker run -d -it --name biohpc --mount type=bind,source="$(pwd)",target=/demo  ibexcluster/biohpc:v1.0`  
     
@@ -73,3 +73,20 @@ We are providing `Nipponbare` rice genome reference along with all the required 
 
 `sudo docker exec -ti biohpc sh -c  "mpirun --allow-run-as-root -np 4 /demo/scripts/Phase1/Phase1.exe"`
  
+## Phase 2. Variants discovery 
+
+**Step 1:** Prepare for Phase 2 execution.
+
+1. List the Sample names and update into `Phase2.prefix.txt`  
+
+`ls -ld output/tmpBAM/* | awk -F'/' '{print $NF}' > scripts/Phase2/Phase2.prefix.txt`
+ 
+2. List the sample directories and update into `Phase2.directory.txt`
+
+`ls -ld output/tmpBAM/* | awk '{print "/demo/"} ' > scripts/Phase2/Phase2.directory.txt`
+    
+3. Find the number of MPI process (-np) for multi-core runs. 
+
+`cat  scripts/Phase2/Phase2.prefix.txt | wc -l` 
+
+(This number should be used as an argument for multi-core runs) 
