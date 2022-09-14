@@ -39,12 +39,10 @@ Luis F. Rivera Serna {luis.riveraserna@kaust.edu.sa}
 
    6. Start the docker image and include the mount points (source and destinations): 
 
-            `sudo docker run -d -it --name biohpc --mount type=bind,source="$(pwd)",target=/demo  ibexcluster/biohpc:v1.0`  
+         `sudo docker run -d -it --name biohpc --mount type=bind,source="$(pwd)",target=/demo  ibexcluster/biohpc:v1.0`  
     
    7. Ensure the docker image is running at your workstation: 
-           
-              `sudo docker ps -a`
 
-   
+          `sudo docker ps -a`
 
    
