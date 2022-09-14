@@ -37,19 +37,19 @@ Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa}, Yong Zhou {yong.zhou@k
             ├── output
             ├── ref
                  ├── Nipponbare_chr.dict
-                 ├── Nipponbare_chr.fasta
-                 ├── Nipponbare_chr.fasta.amb
-                 ├── Nipponbare_chr.fasta.ann
-                 ├── Nipponbare_chr.fasta.bwt
-                 ├── Nipponbare_chr.fasta.fai
-                 ├── Nipponbare_chr.fasta.pac
-                 └── Nipponbare_chr.fasta.sa
-            ├── scripts
-                 ├── Phase1
-                 ├── Phase2
-                 ├── Phase3
+                 ├── Nipponbare_chr.fasta 
+                 ├── Nipponbare_chr.fasta.amb
+                 ├── Nipponbare_chr.fasta.ann
+                 ├── Nipponbare_chr.fasta.bwt
+                 ├── Nipponbare_chr.fasta.fai
+                 ├── Nipponbare_chr.fasta.pac
+                 └── Nipponbare_chr.fasta.sa
+           ├── scripts
+                 ├── Phase1
+                 ├── Phase2
+                 ├── Phase3
                  └── Phase4
-            └── tmp
+           └── tmp
 
   6. Download the docker image: 
 
