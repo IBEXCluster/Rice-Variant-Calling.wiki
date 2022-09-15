@@ -99,7 +99,7 @@ _**Step 1:**_ Prepare your input files. i.e., Copy the list of unique forward se
 
 `cd input/`
 
-`ls -lrta *_1.fastq.gz | awk '{print $9 }' > ../scripts/Phase1/ Phase1.txt` 
+`ls -lrta *_1.fastq.gz | awk '{print $9}' > ../scripts/Phase1/ Phase1.txt` 
 
 _**Step 2:**_ Execute the MPI wrapper program for Phase 1: 
 
@@ -118,7 +118,7 @@ _**Step 1:**_ Prepare for Phase 2 execution.
  
 2. List the sample directories and update into `Phase2.directory.txt`
 
-`ls -ld output/tmpBAM/* | awk '{print "/demo/"} ' > scripts/Phase2/Phase2.directory.txt`
+`ls -ld output/tmpBAM/* | awk '{print "/demo/"$9} ' > scripts/Phase2/Phase2.directory.txt`
     
 3. Find the number of MPI process (-np) for multi-core runs. 
 
