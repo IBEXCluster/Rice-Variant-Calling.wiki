@@ -99,7 +99,7 @@ _**Step 1:**_ Prepare your input files. i.e., Copy the list of unique forward se
 
 `cd input/`
 
-`ls -lrta *_1.fastq.gz | awk '{print }' > ../scripts/Phase1/ Phase1.txt` 
+`ls -lrta *_1.fastq.gz | awk '{print $9 }' > ../scripts/Phase1/ Phase1.txt` 
 
 _**Step 2:**_ Execute the MPI wrapper program for Phase 1: 
 
