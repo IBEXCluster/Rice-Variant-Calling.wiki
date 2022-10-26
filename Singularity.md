@@ -9,9 +9,9 @@ This demo session will be used for hands-on workshop at **ISRFG '22**.
 ### **Presenters:**
 Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa} and Yong Zhou {yong.zhou@kaust.edu.sa}
 
-## Demo in Workstation or Laptop using Docker. 
+## Demo in Ibex cluster using Singularity. 
 **Prerequisite:**
-  1. Docker installation on your laptop/workstation.
+  1. Singularity should be installed in your cluster or High-Performance Computing environment.
   2. Download the demo rice genome dataset and pipeline scripts: 
 
        Download [link](https://drive.google.com/file/d/1-f_ImVQ-iVmVZOEy-gRcw6VqXBQINi09/view?usp=sharing)
@@ -52,9 +52,18 @@ Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa} and Yong Zhou {yong.zho
                  └── Phase4
            └── tmp
 
-  6. Download the docker image: 
+  6. Download the singularity image: 
+       Example script to build the Singularity SIF image. 
 
-       `sudo docker pull ibexcluster/biohpc:v1.0` 
+       `#!/bin/bash
+module load singularity
+SINGULARITY_CACHEDIR=/home/kathirn/singularity/cache
+SINGULARITY_PULLFOLDER=/home/kathirn/singularity/images
+SINGULARITY_TMPDIR=/home/kathirn/singularity/singularity/tmp
+mkdir -p ${SINGULARITY_CACHEDIR} $SINGULARITY_PULLFOLDER{} ${SINGULARITY_TMPDIR}
+singularity build BioApps.sif docker://ibexcluster/bioapps:v1.0
+
+` 
 
    7. Ensure the docker image is available in your workstation/Laptop:
 
