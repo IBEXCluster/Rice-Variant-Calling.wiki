@@ -55,27 +55,13 @@ Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa} and Yong Zhou {yong.zho
   6. Download the singularity image: 
        Example script to build the Singularity SIF image. 
 
-       `#!/bin/bash
-module load singularity
-SINGULARITY_CACHEDIR=/home/kathirn/singularity/cache
-SINGULARITY_PULLFOLDER=/home/kathirn/singularity/images
-SINGULARITY_TMPDIR=/home/kathirn/singularity/singularity/tmp
-mkdir -p ${SINGULARITY_CACHEDIR} $SINGULARITY_PULLFOLDER{} ${SINGULARITY_TMPDIR}
-singularity build BioApps.sif docker://ibexcluster/bioapps:v1.0
-
-` 
-
-   7. Ensure the docker image is available in your workstation/Laptop:
-
-         `sudo docker images `
-
-   8. Start the docker image and include the mount points (source `$PWD` and destinations `/demo`): 
-
-         `sudo docker run -d -it --name biohpc --mount type=bind,source="$(pwd)",target=/demo  ibexcluster/biohpc:v1.0`  
-    
-   9. Ensure the docker image is running at your workstation: 
-
-         `sudo docker ps -a`
+       `#!/bin/bash`
+       `module load singularity`
+       `SINGULARITY_CACHEDIR=/home/kathirn/singularity/cache`
+       `SINGULARITY_PULLFOLDER=/home/kathirn/singularity/images`
+       `SINGULARITY_TMPDIR=/home/kathirn/singularity/singularity/tmp`
+       `mkdir -p ${SINGULARITY_CACHEDIR} $SINGULARITY_PULLFOLDER{} ${SINGULARITY_TMPDIR}`
+       `singularity build BioApps.sif docker://ibexcluster/bioapps:v1.0`
 
 ## Input and Reference data preparation: 
 We are providing 2 rice genome samples (`ERS467814` and `ERS467860`). To improve the quality, each samples are resequenced two times and the summary is as follows (All these `*.fastq.gz` files are in the `input` directory):
@@ -114,8 +100,32 @@ _**Step 2:**_ Execute the MPI wrapper program for Phase 1:
 
 * One core will be assigned to 1 sample (by default)  
 * Number of MPI processes (`-np`)should be equal to the number of samples listed in the `Phase1.txt` file 
+  Example job submission script as follows: 
 
-`sudo docker exec -ti biohpc sh -c  "mpirun --allow-run-as-root -np 4 /demo/scripts/Phase1/Phase1.exe"`
+`#!/bin/bash`
+`#SBATCH --ntasks-per-node=2`
+`#SBATCH -N 2`
+`#SBATCH --mem=16GB`
+`#SBATCH -J Singularity`
+`#SBATCH --error=STDERR.Singularity.%J.err`
+`#SBATCH --output=STDOUT.Singularity.%J.out`
+`#SBATCH --time=10:00`
+`#SBATCH -A ibex-cs`
+
+`## User environment `
+`export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo ;`
+`export SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/BioApps.sif ;`
+
+`## Module file `
+`module load mpich/3.3/gnu-6.4.0 singularity `
+`export SINGULARITY_BIND="$DOCKER_MOUNT,$PWD,/sw"`
+
+`## Create required files and directories  `
+`scontrol show hostnames > hostfile`
+
+`## Phase 1`
+`mpicc ${DOCKER_MOUNT}/scripts/Phase1/Phase1.c -o ${DOCKER_MOUNT}/scripts/Phase1/Phase1.exe`
+`mpiexec -np 4 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase1/Phase1.exe`
  
 ## Phase 2. Variants discovery 
 
