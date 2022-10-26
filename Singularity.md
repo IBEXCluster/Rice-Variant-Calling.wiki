@@ -102,15 +102,17 @@ _**Step 2:**_ Execute the MPI wrapper program for Phase 1:
 * Number of MPI processes (`-np`)should be equal to the number of samples listed in the `Phase1.txt` file 
   Example job submission script as follows: 
 
-     ```#!/bin/bash```
-     ```#SBATCH --ntasks-per-node=2```
-     ```#SBATCH -N 2```
-     ```#SBATCH --mem=16GB```
-     ```#SBATCH -J Singularity```
-     ```#SBATCH --error=STDERR.Singularity.%J.err```
-     ```#SBATCH --output=STDOUT.Singularity.%J.out```
-     ```#SBATCH --time=10:00```
-     ```#SBATCH -A ibex-cs```
+     `#!/bin/bash` <br>
+      `#SBATCH --ntasks-per-node=2`<br> 
+      `#SBATCH -N 2` <br>
+      `#SBATCH --mem=16GB` <br>
+      `#SBATCH -J Singularity` <br> 
+      `#SBATCH --error=STDERR.Singularity.%J.err` <br>
+      `#SBATCH --output=STDOUT.Singularity.%J.out` <br>
+      `#SBATCH --time=10:00`<br>
+      `#SBATCH -A ibex-cs` <br>
+
+
 
 `## User environment `
 `export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo ;`
