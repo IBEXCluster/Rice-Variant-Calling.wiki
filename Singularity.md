@@ -103,29 +103,29 @@ _**Step 2:**_ Execute the MPI wrapper program for Phase 1:
   Example job submission script as follows: <br>
    (This script uses 2 nodes, 2 cores per node totaling 4 cores)
 
-     `#!/bin/bash` <br>
-      `#SBATCH --ntasks-per-node=2`<br> 
-      `#SBATCH -N 2` <br>
-      `#SBATCH --mem=16GB` <br>
-      `#SBATCH -J Singularity` <br> 
-      `#SBATCH --error=STDERR.Singularity.%J.err` <br>
-      `#SBATCH --output=STDOUT.Singularity.%J.out` <br>
-      `#SBATCH --time=10:00`<br>
-      `#SBATCH -A ibex-cs` <br>
-    
-    `## User environment ` <br>
-      `export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo ;` <br>
-      `export SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/BioApps.sif ;` <br>
+        #!/bin/bash 
+        #SBATCH --ntasks-per-node=2 
+        #SBATCH -N 2 
+        #SBATCH --mem=16GB 
+        #SBATCH -J Singularity 
+        #SBATCH --error=STDERR.Singularity.%J.err 
+        #SBATCH --output=STDOUT.Singularity.%J.out 
+        #SBATCH --time=10:00 
+        #SBATCH -A ibex-cs
+     
+       ## User environment ` <br>
+        export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo ;` <br>
+        export SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/BioApps.sif ;` <br>
 
-     `## Module file `
-       `module load mpich/3.3/gnu-6.4.0 singularity ` <br>
-       `export SINGULARITY_BIND="$DOCKER_MOUNT,$PWD,/sw"` <br>
+       ## Module file
+        module load mpich/3.3/gnu-6.4.0 singularity 
+        export SINGULARITY_BIND="$DOCKER_MOUNT,$PWD,/sw"
 
-    `## Create required files and directories  ` <br>
-      `scontrol show hostnames > hostfile` <br>
+       ## Create required files and directories
+       scontrol show hostnames > hostfile
 
-       `mpicc ${DOCKER_MOUNT}/scripts/Phase1/Phase1.c -o ${DOCKER_MOUNT}/scripts/Phase1/Phase1.exe` <br>
-       `mpiexec -np 4 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase1/Phase1.exe` <br>
+       mpicc ${DOCKER_MOUNT}/scripts/Phase1/Phase1.c -o ${DOCKER_MOUNT}/scripts/Phase1/Phase1.exe
+       mpiexec -np 4 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase1/Phase1.exe
  
 ## Phase 2. Variants discovery 
 
