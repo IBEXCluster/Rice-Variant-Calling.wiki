@@ -147,8 +147,31 @@ _**Step 1:**_ Prepare for Phase 2 execution.
 
 _**Step 2:**_ Execute the MPI wrappers
 
-       `mpicc ${DOCKER_MOUNT}/scripts/Phase1/Phase1.c -o ${DOCKER_MOUNT}/scripts/Phase1/Phase1.exe` <br>
-       `mpiexec -np 2 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase1/Phase1.exe` <br>
+       (This script uses 2 nodes, 1 cores per node totaling 2 cores)
+
+        #!/bin/bash 
+        #SBATCH --ntasks-per-node=2 
+        #SBATCH -N 2 
+        #SBATCH --mem=16GB 
+        #SBATCH -J Singularity 
+        #SBATCH --error=STDERR.Singularity.%J.err 
+        #SBATCH --output=STDOUT.Singularity.%J.out 
+        #SBATCH --time=1:00:00 
+        #SBATCH -A ibex-cs
+     
+       ## User environment ` <br>
+        export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo ;` <br>
+        export SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/BioApps.sif ;` <br>
+
+       ## Module file
+        module load mpich/3.3/gnu-6.4.0 singularity 
+        export SINGULARITY_BIND="$DOCKER_MOUNT,$PWD,/sw"
+
+       ## Create required files and directories
+       scontrol show hostnames > hostfile
+       mpicc ${DOCKER_MOUNT}/scripts/Phase2/Phase2.c -o ${DOCKER_MOUNT}/scripts/Phase2/Phase2.exe
+       mpiexec -np 4 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase2/Phase2.exe
+
 
 ## Phase 3. Call set refinement and combining variants 
 
