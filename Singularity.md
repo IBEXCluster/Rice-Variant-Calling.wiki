@@ -204,18 +204,18 @@ _**Step 2:**_ Launch the MPI wrapper script for Phase 3.
     #SBATCH --time=1:00:00 
     #SBATCH -A ibex-cs
  
-   ## User environment ` <br>
-    export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo ;
-    export SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/BioApps.sif ;
+     ## User environment 
+      export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo ;
+      export SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/BioApps.sif ;
 
-   ## Module file
-    module load mpich/3.3/gnu-6.4.0 singularity 
-    export SINGULARITY_BIND="$DOCKER_MOUNT,$PWD,/sw"
+     ## Module file
+      module load mpich/3.3/gnu-6.4.0 singularity 
+      export SINGULARITY_BIND="$DOCKER_MOUNT,$PWD,/sw"
 
-   ## Create required files and directories
-   scontrol show hostnames > hostfile
-   mpicc ${DOCKER_MOUNT}/scripts/Phase3/Phase3.c -o ${DOCKER_MOUNT}/scripts/Phase3/Phase3.exe
-   mpiexec -np 84 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase3/Phase3.exe 
+     ## Create required files and directories
+       scontrol show hostnames > hostfile
+       mpicc ${DOCKER_MOUNT}/scripts/Phase3/Phase3.c -o ${DOCKER_MOUNT}/scripts/Phase3/Phase3.exe
+       mpiexec -np 84 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase3/Phase3.exe 
 
 ## Phase 4. Variants matrixes 
 
