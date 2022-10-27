@@ -137,7 +137,7 @@ _**Step 1:**_ Prepare for Phase 2 execution.
  
 2. List the sample directories and update into `Phase2.directory.txt`
 
-      ls -ld $PWD/output/tmpBAM/* | awk '{print $9} ' > scripts/Phase2/Phase2.directory.txt
+      `ls -ld $PWD/output/tmpBAM/* | awk '{print $9} ' > scripts/Phase2/Phase2.directory.txt`
     
 3. Find the number of MPI process (-np) for multi-core runs. 
 
