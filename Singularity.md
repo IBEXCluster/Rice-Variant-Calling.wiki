@@ -99,8 +99,9 @@ _**Step 1:**_ Prepare your input files. i.e., Copy the list of unique forward se
 _**Step 2:**_ Execute the MPI wrapper program for Phase 1: 
 
 * One core will be assigned to 1 sample (by default)  
-* Number of MPI processes (`-np`)should be equal to the number of samples listed in the `Phase1.txt` file 
-  Example job submission script as follows: 
+* Number of MPI processes (`-np`)should be equal to the number of samples listed in the `Phase1.txt` file. <br> 
+  Example job submission script as follows: <br>
+   (This script uses 2 nodes, 2 cores per node totaling 4 cores)
 
      `#!/bin/bash` <br>
       `#SBATCH --ntasks-per-node=2`<br> 
@@ -123,7 +124,6 @@ _**Step 2:**_ Execute the MPI wrapper program for Phase 1:
     `## Create required files and directories  ` <br>
       `scontrol show hostnames > hostfile` <br>
 
-    `## Phase 1` <br>
        `mpicc ${DOCKER_MOUNT}/scripts/Phase1/Phase1.c -o ${DOCKER_MOUNT}/scripts/Phase1/Phase1.exe` <br>
        `mpiexec -np 4 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase1/Phase1.exe` <br>
  
@@ -147,7 +147,8 @@ _**Step 1:**_ Prepare for Phase 2 execution.
 
 _**Step 2:**_ Execute the MPI wrappers
 
-`sudo docker exec -ti biohpc sh -c  "mpirun --allow-run-as-root -np 2 /demo/scripts/Phase2/Phase2.exe"`
+       `mpicc ${DOCKER_MOUNT}/scripts/Phase1/Phase1.c -o ${DOCKER_MOUNT}/scripts/Phase1/Phase1.exe` <br>
+       `mpiexec -np 2 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase1/Phase1.exe` <br>
 
 ## Phase 3. Call set refinement and combining variants 
 
