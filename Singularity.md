@@ -175,20 +175,77 @@ _**Step 2:**_ Execute the MPI wrappers
 
 ## Phase 3. Call set refinement and combining variants 
 
-_**Step 1:**_ Execute the Prerequisite data distribution script with number of Cores available in your HPC/cluster. Here I’m using 1000 cores in my Ibex cluster. 
+_**Step 1:**_ Execute the Prerequisite data distribution script with number of Cores available in your HPC/cluster. Here I’m using 112 cores in my Ibex cluster. 
 
-`sudo docker exec -ti biohpc sh -c  "sh /demo/scripts/Phase3/Phase3.prerequisite.optimized.sh 112"`
+`sh scripts/Phase3/Phase3.prerequisite.optimized.sh 112`
+
+ This script will give the estimated optimal number of cores!
+      sh ./Phase3.prerequisite.optimized.sh 112
+ 
+     *************************************************************
+      Max size of Chromosome in the given reference is: 43270923
+      Total no. of Chromosomes in the given reference is: 12
+      No. of optimal CPUs will be calculated as follows:
+      Please use: -np 84
+    *************************************************************
 
 
 _**Step 2:**_ Launch the MPI wrapper script for Phase 3. 
 
-`sudo docker exec -ti biohpc sh -c "mpirun --allow-run-as-root --oversubscribe -np 84 /demo/scripts/Phase3/Phase3.exe" `
+    (This script uses 21 nodes, 4 cores per node totaling 84 cores)
+
+    #!/bin/bash 
+    #SBATCH --ntasks-per-node=4 
+    #SBATCH -N 21 
+    #SBATCH --mem=16GB 
+    #SBATCH -J Singularity 
+    #SBATCH --error=STDERR.Singularity.%J.err 
+    #SBATCH --output=STDOUT.Singularity.%J.out 
+    #SBATCH --time=1:00:00 
+    #SBATCH -A ibex-cs
+ 
+   ## User environment ` <br>
+    export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo ;
+    export SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/BioApps.sif ;
+
+   ## Module file
+    module load mpich/3.3/gnu-6.4.0 singularity 
+    export SINGULARITY_BIND="$DOCKER_MOUNT,$PWD,/sw"
+
+   ## Create required files and directories
+   scontrol show hostnames > hostfile
+   mpicc ${DOCKER_MOUNT}/scripts/Phase3/Phase3.c -o ${DOCKER_MOUNT}/scripts/Phase3/Phase3.exe
+   mpiexec -np 84 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase3/Phase3.exe 
 
 ## Phase 4. Variants matrixes 
 
 _**Step 1:**_ Run the Prerequisite 
-`sudo docker exec -ti biohpc sh -c  " sh /demo/scripts/Phase4/Phase4.prerequisite.sh" `
+`sh scripts/Phase4/Phase4.prerequisite.sh `
 
 _**Step 2:**_ Run the Variant caller program 
 
-`sudo docker exec -ti biohpc sh -c  "mpirun --allow-run-as-root --oversubscribe -np 12 /demo/scripts/Phase4/Phase4.exe" `
+  
+    (This script uses 1 node and 12 cores per node)
+
+    #!/bin/bash 
+    #SBATCH --ntasks-per-node=12 
+    #SBATCH -N 1 
+    #SBATCH --mem=16GB 
+    #SBATCH -J Singularity 
+    #SBATCH --error=STDERR.Singularity.%J.err 
+    #SBATCH --output=STDOUT.Singularity.%J.out 
+    #SBATCH --time=1:00:00 
+    #SBATCH -A ibex-cs
+ 
+   ## User environment ` <br>
+    export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo ;
+    export SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/BioApps.sif ;
+
+   ## Module file
+    module load mpich/3.3/gnu-6.4.0 singularity 
+    export SINGULARITY_BIND="$DOCKER_MOUNT,$PWD,/sw"
+
+   ## Create required files and directories
+   scontrol show hostnames > hostfile
+   mpicc ${DOCKER_MOUNT}/scripts/Phase4/Phase4.c -o ${DOCKER_MOUNT}/scripts/Phase4/Phase4.exe
+   mpiexec -np 12 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase4/Phase4.exe 
