@@ -55,13 +55,13 @@ Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa} and Yong Zhou {yong.zho
   6. Download the singularity image: 
        Example script to build the Singularity SIF image. 
 
-       `#!/bin/bash`
-       `module load singularity`
-       `SINGULARITY_CACHEDIR=/home/kathirn/singularity/cache`
-       `SINGULARITY_PULLFOLDER=/home/kathirn/singularity/images`
-       `SINGULARITY_TMPDIR=/home/kathirn/singularity/singularity/tmp`
-       `mkdir -p ${SINGULARITY_CACHEDIR} $SINGULARITY_PULLFOLDER{} ${SINGULARITY_TMPDIR}`
-       `singularity build BioApps.sif docker://ibexcluster/bioapps:v1.0`
+       `#!/bin/bash` <br>
+       `module load singularity` <br>
+       `SINGULARITY_CACHEDIR=$HOME/singularity/cache` <br>
+       `SINGULARITY_PULLFOLDER=$HOME/singularity/images` <br>
+       `SINGULARITY_TMPDIR=$HOME/singularity/singularity/tmp`<br>
+       `mkdir -p ${SINGULARITY_CACHEDIR} $SINGULARITY_PULLFOLDER{} ${SINGULARITY_TMPDIR}` <br>
+       `singularity build BioApps.sif docker://ibexcluster/bioapps:v1.0` <br>
 
 ## Input and Reference data preparation: 
 We are providing 2 rice genome samples (`ERS467814` and `ERS467860`). To improve the quality, each samples are resequenced two times and the summary is as follows (All these `*.fastq.gz` files are in the `input` directory):
@@ -94,7 +94,7 @@ _**Step 1:**_ Prepare your input files. i.e., Copy the list of unique forward se
 
 `cd input/`
 
-`ls -lrta *_1.fastq.gz | awk '{print $9}' > ../scripts/Phase1/ Phase1.txt` 
+`ls -lrta *_1.fastq.gz | awk '{print $9}' > ../scripts/Phase1/Phase1.txt` 
 
 _**Step 2:**_ Execute the MPI wrapper program for Phase 1: 
 
@@ -111,23 +111,21 @@ _**Step 2:**_ Execute the MPI wrapper program for Phase 1:
       `#SBATCH --output=STDOUT.Singularity.%J.out` <br>
       `#SBATCH --time=10:00`<br>
       `#SBATCH -A ibex-cs` <br>
+    
+    `## User environment ` <br>
+      `export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo ;` <br>
+      `export SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/BioApps.sif ;` <br>
 
+     `## Module file `
+       `module load mpich/3.3/gnu-6.4.0 singularity ` <br>
+       `export SINGULARITY_BIND="$DOCKER_MOUNT,$PWD,/sw"` <br>
 
+    `## Create required files and directories  ` <br>
+      `scontrol show hostnames > hostfile` <br>
 
-`## User environment `
-`export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo ;`
-`export SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/BioApps.sif ;`
-
-`## Module file `
-`module load mpich/3.3/gnu-6.4.0 singularity `
-`export SINGULARITY_BIND="$DOCKER_MOUNT,$PWD,/sw"`
-
-`## Create required files and directories  `
-`scontrol show hostnames > hostfile`
-
-`## Phase 1`
-`mpicc ${DOCKER_MOUNT}/scripts/Phase1/Phase1.c -o ${DOCKER_MOUNT}/scripts/Phase1/Phase1.exe`
-`mpiexec -np 4 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase1/Phase1.exe`
+    `## Phase 1` <br>
+       `mpicc ${DOCKER_MOUNT}/scripts/Phase1/Phase1.c -o ${DOCKER_MOUNT}/scripts/Phase1/Phase1.exe` <br>
+       `mpiexec -np 4 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase1/Phase1.exe` <br>
  
 ## Phase 2. Variants discovery 
 
