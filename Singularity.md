@@ -150,7 +150,7 @@ _**Step 2:**_ Execute the MPI wrappers
        (This script uses 2 nodes, 1 cores per node totaling 2 cores)
 
         #!/bin/bash 
-        #SBATCH --ntasks-per-node=2 
+        #SBATCH --ntasks-per-node=1 
         #SBATCH -N 2 
         #SBATCH --mem=16GB 
         #SBATCH -J Singularity 
@@ -160,8 +160,8 @@ _**Step 2:**_ Execute the MPI wrappers
         #SBATCH -A ibex-cs
      
        ## User environment ` <br>
-        export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo ;` <br>
-        export SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/BioApps.sif ;` <br>
+        export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo ;
+        export SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/BioApps.sif ;
 
        ## Module file
         module load mpich/3.3/gnu-6.4.0 singularity 
@@ -170,12 +170,12 @@ _**Step 2:**_ Execute the MPI wrappers
        ## Create required files and directories
        scontrol show hostnames > hostfile
        mpicc ${DOCKER_MOUNT}/scripts/Phase2/Phase2.c -o ${DOCKER_MOUNT}/scripts/Phase2/Phase2.exe
-       mpiexec -np 4 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase2/Phase2.exe
+       mpiexec -np 2 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase2/Phase2.exe
 
 
 ## Phase 3. Call set refinement and combining variants 
 
-_**Step 1:**_ Execute the Prerequisite data distribution script with number of Cores available in your workstation. Here I’m using 112 cores in my workstation. 
+_**Step 1:**_ Execute the Prerequisite data distribution script with number of Cores available in your HPC/cluster. Here I’m using 1000 cores in my Ibex cluster. 
 
 `sudo docker exec -ti biohpc sh -c  "sh /demo/scripts/Phase3/Phase3.prerequisite.optimized.sh 112"`
 
