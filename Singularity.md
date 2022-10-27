@@ -55,13 +55,13 @@ Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa} and Yong Zhou {yong.zho
   6. Download the singularity image: 
        Example script to build the Singularity SIF image. 
 
-       `#!/bin/bash` <br>
-       `module load singularity` <br>
-       `SINGULARITY_CACHEDIR=$HOME/singularity/cache` <br>
-       `SINGULARITY_PULLFOLDER=$HOME/singularity/images` <br>
-       `SINGULARITY_TMPDIR=$HOME/singularity/singularity/tmp`<br>
-       `mkdir -p ${SINGULARITY_CACHEDIR} $SINGULARITY_PULLFOLDER{} ${SINGULARITY_TMPDIR}` <br>
-       `singularity build BioApps.sif docker://ibexcluster/bioapps:v1.0` <br>
+         #!/bin/bash
+         module load singularity
+         SINGULARITY_CACHEDIR=$HOME/singularity/cache
+         SINGULARITY_PULLFOLDER=$HOME/singularity/images
+         SINGULARITY_TMPDIR=$HOME/singularity/singularity/tmp
+         mkdir -p ${SINGULARITY_CACHEDIR} $SINGULARITY_PULLFOLDER{} ${SINGULARITY_TMPDIR}
+         singularity build BioApps.sif docker://ibexcluster/bioapps:v1.0
 
 ## Input and Reference data preparation: 
 We are providing 2 rice genome samples (`ERS467814` and `ERS467860`). To improve the quality, each samples are resequenced two times and the summary is as follows (All these `*.fastq.gz` files are in the `input` directory):
@@ -113,9 +113,9 @@ _**Step 2:**_ Execute the MPI wrapper program for Phase 1:
         #SBATCH --time=10:00 
         #SBATCH -A ibex-cs
      
-       ## User environment ` <br>
-        export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo ;` <br>
-        export SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/BioApps.sif ;` <br>
+       ## User environment 
+        export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo ;
+        export SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/BioApps.sif ;
 
        ## Module file
         module load mpich/3.3/gnu-6.4.0 singularity 
