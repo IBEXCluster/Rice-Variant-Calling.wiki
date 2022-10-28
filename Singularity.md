@@ -159,7 +159,7 @@ _**Step 2:**_ Execute the MPI wrappers
         #SBATCH --time=1:00:00 
         #SBATCH -A ibex-cs
      
-       ## User environment ` <br>
+       ## User environment 
         export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo ;
         export SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/BioApps.sif ;
 
@@ -215,7 +215,7 @@ _**Step 2:**_ Launch the MPI wrapper script for Phase 3.
      ## Create required files and directories
        scontrol show hostnames > hostfile
        mpicc ${DOCKER_MOUNT}/scripts/Phase3/Phase3.c -o ${DOCKER_MOUNT}/scripts/Phase3/Phase3.exe
-       mpiexec -np 84 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase3/Phase3.exe 
+       mpiexec -np 178 -hostfile ./hostfile singularity exec $SIF ${DOCKER_MOUNT}/scripts/Phase3/Phase3.exe 
 
 ## Phase 4. Variants matrixes 
 
