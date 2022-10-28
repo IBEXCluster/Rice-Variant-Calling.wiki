@@ -14,10 +14,10 @@ Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa} and Yong Zhou {yong.zho
   1. Singularity should be installed in your cluster or High-Performance Computing environment.
   2. Download the demo rice genome dataset and pipeline scripts: 
 
-       Download [link](https://drive.google.com/file/d/1-f_ImVQ-iVmVZOEy-gRcw6VqXBQINi09/view?usp=sharing)
+       Download [link](https://drive.google.com/file/d/1sBT6l3SmiO_ZXMlfObyhJlhaUlWtWqLJ/view?usp=share_link)
   3. untar the download file: 
 
-      `tar -xzvf rice_pipeline_demo.tar.gz`
+      `tar -xzvf singularity.tar.gz`
      
   4. Change to `rice_pipeline_demo` directory. This directory will be your working directory for this demo exercise. 
  
