@@ -177,26 +177,26 @@ _**Step 2:**_ Execute the MPI wrappers
 
 _**Step 1:**_ Execute the Prerequisite data distribution script with number of Cores available in your HPC/cluster. Here I’m using 112 cores in my Ibex cluster. 
 
-`sh scripts/Phase3/Phase3.prerequisite.optimized.sh 112`
+`sh scripts/Phase3/Phase3.prerequisite.optimized.sh 250`
 
  This script will give the estimated optimal number of cores!
-      sh ./Phase3.prerequisite.optimized.sh 112
+      sh ./Phase3.prerequisite.optimized.sh 250
  
      *************************************************************
       Max size of Chromosome in the given reference is: 43270923
       Total no. of Chromosomes in the given reference is: 12
       No. of optimal CPUs will be calculated as follows:
-      Please use: -np 84
+      Please use: -np 178
     *************************************************************
 
 
 _**Step 2:**_ Launch the MPI wrapper script for Phase 3. 
 
-    (This script uses 21 nodes, 4 cores per node totaling 84 cores)
+    (This script uses 23 nodes, 8 cores per node totaling 178 cores)
 
     #!/bin/bash 
-    #SBATCH --ntasks-per-node=4 
-    #SBATCH -N 21 
+    #SBATCH --ntasks-per-node=8 
+    #SBATCH -N 23 
     #SBATCH --mem=16GB 
     #SBATCH -J Singularity 
     #SBATCH --error=STDERR.Singularity.%J.err 
