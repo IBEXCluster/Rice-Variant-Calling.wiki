@@ -55,8 +55,9 @@ Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa} and Yong Zhou {yong.zho
            └── BioApps.sif
            └── Singularity_submit.sh
 
-  6. Download the singularity image: 
-       Example script to build the Singularity SIF image. 
+  6. We have provided a Singularity image file called **BioApps.sif** in the tar file (singularity.tar.gz). <br>
+     Alternatively, you may download the singularity image: <br> 
+       Example script to build the Singularity SIF image from Docker repository as follows. 
 
          #!/bin/bash
          module load singularity
