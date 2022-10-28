@@ -6,7 +6,7 @@ This demo session will be used for hands-on workshop at **ISRFG '22**.
  
 Prof. Rod A. Wing, Director, Center for Desert Agriculture,4700 King Abdullah University of Science and Technology, Thuwal 23955-6900, KSA
 
-### **Presenters:**
+### **Developers:**
 Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa} and Yong Zhou {yong.zhou@kaust.edu.sa}
 
 ## Demo in Workstation or Laptop using Docker. 
