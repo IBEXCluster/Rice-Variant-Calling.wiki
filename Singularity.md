@@ -51,6 +51,9 @@ Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa} and Yong Zhou {yong.zho
                  ├── Phase3
                  └── Phase4
            └── tmp
+           └── create_singularity.sh
+           └── BioApps.sif
+           └── Singularity_submit.sh
 
   6. Download the singularity image: 
        Example script to build the Singularity SIF image. 
