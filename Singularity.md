@@ -104,11 +104,10 @@ _**Step 2:**_ Execute the MPI wrapper program for Phase 1:
 
 Environment variables: 
 
- `DOCKER_MOUNT` should be a full path of `rice_pipeline_demo/` directory. 
-  For example: `export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo`
- `SIF` is a singularity image file directory. 
-   For example: `SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo/BioApps.sif` 
-<br>
+ `DOCKER_MOUNT` should be a full path of `rice_pipeline_demo/` directory. <br> 
+  For example: `export DOCKER_MOUNT=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo` <br> 
+ `SIF` is a singularity image file directory. <br> 
+   For example: `SIF=/ibex/scratch/projects/c2072/work/Singularity/rice_genome/rice_pipeline_demo/BioApps.sif` <br>
 
 * One core will be assigned to 1 sample (by default)  
 * Number of MPI processes (`-np`)should be equal to the number of samples listed in the `Phase1.txt` file. <br> 
