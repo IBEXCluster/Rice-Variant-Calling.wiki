@@ -149,3 +149,7 @@ _**Step 1:**_ Run the Prerequisite
 _**Step 2:**_ Run the Variant caller program 
 
 `sudo docker exec -ti biohpc sh -c  "mpirun --allow-run-as-root --oversubscribe -np 12 /demo/scripts/Phase4/Phase4.exe" `
+
+## Results
+Successfully completed results are available here:
+Phase #1
