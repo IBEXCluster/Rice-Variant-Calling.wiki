@@ -9,6 +9,9 @@ This demo session will be used for hands-on workshop at **ISRFG '22**.
 ### **Developers:**
 Nagarajan Kathiresan {nagarajan.kathiresan@kaust.edu.sa} and Yong Zhou {yong.zhou@kaust.edu.sa}
 
+### **Contact us:**
+For any pipeline support, suggestions and collaborations, please contact us pipeline.cda@gmail.com 
+
 ## Demo in Ibex cluster using Singularity. 
 **Prerequisite:**
   1. Singularity should be installed in your cluster or High-Performance Computing environment.
